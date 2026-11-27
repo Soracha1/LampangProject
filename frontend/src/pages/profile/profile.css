@@ -1,0 +1,47 @@
+/* =====================================================================
+   Profile page
+   ===================================================================== */
+.profile-layout{display:grid;grid-template-columns:minmax(280px,0.8fr) minmax(0,1.2fr);grid-template-areas:"avatar info" "avatar security";gap:22px;align-items:start}
+.profile-avatar-section{grid-area:avatar;position:sticky;top:calc(var(--header-h) + var(--header-top) + 16px)}
+.profile-layout>form:not(.profile-security){grid-area:info}
+.profile-security{grid-area:security}
+.profile-section{display:flex;flex-direction:column;gap:16px;padding:clamp(20px,2.4vw,28px);border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.profile-section-head{display:flex;gap:14px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.profile-section-head h2{font-size:20px}
+.profile-section-head p{font-size:13.5px;color:var(--ink-3)}
+.profile-section-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--green-l);color:var(--green)}
+.profile-section-icon svg{width:20px;height:20px}
+.profile-section-icon.tone-danger{background:var(--danger-l);color:var(--danger)}
+.avatar-editor{display:flex;flex-direction:column;align-items:center;gap:18px;padding:8px 0}
+.avatar-stage{position:relative;display:grid;place-items:center}
+.avatar-xl{width:148px!important;height:148px!important;font-size:56px;box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--green-m),var(--shadow)}
+.avatar-stage.has-preview .avatar-xl{box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--yellow),var(--shadow)}
+.avatar-camera{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;border:3px solid var(--paper);box-shadow:var(--shadow-sm);transition:transform var(--t) var(--ease-spring),background var(--t)}
+.avatar-camera svg{width:19px;height:19px}
+.avatar-camera:hover{background:var(--green-d);transform:scale(1.08)}
+.avatar-camera:active{transform:scale(.94)}
+.avatar-preview-badge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);animation:fade-up .3s var(--ease)}
+.avatar-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.profile-actions{display:flex;justify-content:flex-end;gap:10px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pw-rules{list-style:none;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-sm);background:var(--bg);font-size:13px;color:var(--ink-3)}
+.pw-rules li{display:flex;align-items:center;gap:8px;transition:color var(--t)}
+.pw-rules li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line-2);flex:none;transition:all var(--t) var(--ease-spring)}
+.pw-rules li.ok{color:var(--green-d)}
+.pw-rules li.ok::before{border-color:var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat}
+.profile-security .pw-meter{margin-top:-8px}
+/* community profile card: ปุ่มแก้ไขโปรไฟล์ */
+.profile-card{grid-template-columns:auto 1fr auto}
+.profile-avatar{box-shadow:0 0 0 4px oklch(1 0 0 / .2)}
+.profile-edit{padding:7px 12px;border-radius:var(--r-pill);background:oklch(1 0 0 / .14);border:1px solid oklch(1 0 0 / .25);color:#fff;font-size:13px;font-weight:600;transition:background var(--t)}
+.profile-edit:hover{background:oklch(1 0 0 / .26)}
+.post-avatar.avatar{box-shadow:0 0 0 3px var(--green-l)}
+@media (max-width:900px){
+  .profile-layout{grid-template-columns:1fr;grid-template-areas:"avatar" "info" "security"}
+  .profile-avatar-section{position:static}
+}
+@media (max-width:640px){
+  .profile-actions .btn{flex:1}
+  .profile-card{grid-template-columns:auto 1fr}
+  .profile-edit{grid-column:1/-1;justify-self:start}
+}
+.profile-actions .btn{white-space:normal;text-align:center;line-height:1.3}

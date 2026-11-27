@@ -1,0 +1,36 @@
+/* =====================================================================
+   Page styles — ใช้ tokens จาก styles.css
+   ===================================================================== */
+
+/* ---------- Page intro ---------- */
+.page-intro{position:relative;padding:clamp(28px,5vw,64px) 0 clamp(24px,3vw,36px);overflow:hidden;isolation:isolate}
+.page-intro-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.page-intro-main{display:flex;flex-direction:column;gap:14px;max-width:760px;animation:fade-up .6s var(--ease) both}
+.page-intro h1{font-size:clamp(32px,4.6vw,54px);font-weight:700;letter-spacing:-.015em;line-height:1.15}
+.page-intro p{color:var(--ink-2);font-size:clamp(15.5px,1.3vw,17.5px);max-width:640px}
+.page-intro-aside{animation:fade-up .6s var(--ease) both .15s}
+.page-intro--photo{margin:0 clamp(8px,1.2vw,16px);border-radius:var(--r-lg);padding:clamp(48px,7vw,96px) 0 clamp(36px,5vw,56px);color:#fff;background:var(--green-dd)}
+.page-intro--photo .page-intro-bg{position:absolute;inset:0;z-index:-2}
+.page-intro--photo .page-intro-bg img{animation:hero-zoom 14s ease-out both}
+.page-intro--photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,oklch(0.2 0.05 152 / .88) 0%,oklch(0.22 0.05 152 / .55) 55%,oklch(0.22 0.05 152 / .25) 100%)}
+.page-intro--photo h1{color:#fff}
+.page-intro--photo p{color:oklch(1 0 0 / .86)}
+.page-intro--photo .eyebrow{background:oklch(1 0 0 / .14);color:#fff;border:1px solid oklch(1 0 0 / .22);backdrop-filter:blur(8px)}
+.page-intro--photo .source-badge{background:oklch(1 0 0 / .14);color:#fff;border-color:oklch(1 0 0 / .25);backdrop-filter:blur(10px)}
+.page-intro--photo .source-badge svg{color:var(--yellow)}
+.page-content{padding-top:clamp(24px,3vw,36px);padding-bottom:clamp(64px,8vw,104px);display:flex;flex-direction:column;gap:24px}
+.section-subhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:24px}
+.section-subhead h2{font-size:clamp(24px,2.6vw,32px)}
+.section-subhead--sm{margin-top:8px}
+.section-subhead--sm h3{font-size:20px}
+.hint-panel{display:flex;align-items:center;gap:14px;color:var(--ink-2)}
+.hint-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--green-l);color:var(--green);flex:none}
+.hint-icon svg{width:20px;height:20px}
+.spinner{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-3px;border-radius:50%;border:2px solid var(--green-m);border-top-color:var(--green);animation:spin .7s linear infinite}
+
+/* ---------- Toolbar / search ---------- */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:14px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.search-bar{position:relative;display:flex;align-items:center;gap:8px;flex:1 1 280px;max-width:420px;min-height:46px;padding:0 8px 0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--bg);transition:border-color var(--t),box-shadow var(--t),background var(--t)}
+.search-bar>svg{width:18px;height:18px;color:var(--ink-3)}
+.search-bar input{flex:1;min-width:0;border:0;background:none;outline:none;padding:10px 0;font-size:15px}
+.search-bar:focus-within{border-color:var(--green);background:var(--paper);box-shadow:0 0 0 4px oklch(0.52 0.12 150 / .12)}

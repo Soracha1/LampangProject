@@ -1,0 +1,59 @@
+/* =====================================================================
+   Responsive
+   ===================================================================== */
+@media (max-width:1024px){
+  .soil-layout,.community-grid{grid-template-columns:1fr}
+  .soil-aside,.community-side{position:static}
+  .crop-feature-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crop-feature-facts>div:nth-child(2){border-right:0}
+  .crop-feature-facts>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipeline{grid-template-columns:1fr}
+  .pipe-arrow{transform:rotate(90deg);height:20px}
+  .method-panel{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .auth-page{grid-template-columns:1fr}
+  .auth-visual{min-height:260px}
+  .crop-feature-body{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr}
+  .limitation-summary,.admin-stats{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .page-intro--photo{margin:0 8px}
+  .toolbar{padding:12px}
+  .search-bar{max-width:none}
+  .crop-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .crop-card-body strong{font-size:15.5px}
+  .crop-feature-facts{grid-template-columns:1fr}
+  .crop-feature-facts>div{border-right:0;border-bottom:1px solid var(--line)}
+  .ph-input{grid-template-columns:1fr}
+  .soil-texture-field{grid-template-columns:1fr}
+  .soil-preview{max-width:260px}
+  .form-foot .btn{width:100%}
+  .dashboard-kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{padding:14px}
+  .bar-row{grid-template-columns:minmax(0,1fr) 64px;grid-template-areas:"name num" "track track";gap:4px 10px}
+  .bar-name{grid-area:name}
+  .bar-number{grid-area:num}
+  .bar-track{grid-area:track}
+  .dash-filters{grid-template-columns:1fr}
+  .hist{height:220px;gap:3px}
+  .hist-num small{display:none}
+  .hist-lab{font-size:10.5px}
+  .hist-num{font-size:11px}
+  .post-card{padding:16px}
+  .admin-report-top{flex-direction:column}
+  .admin-actions .btn{flex:1 1 auto}
+  .flow-steps li:not(:last-child)::after{display:none}
+}
+@media (max-width:400px){
+  .dashboard-kpis{grid-template-columns:1fr}
+  .crop-catalog{grid-template-columns:1fr 1fr}
+}
+.google-login .divider{width:100%}
+.soil-texture-field{align-items:start}
+
+/* ---------- Scroll targets ---------- */
+#soil-results,.stage-anchor{scroll-margin-top:calc(var(--header-h) + var(--header-top) + 20px)}
+.stage-anchor{height:0;margin-bottom:-22px}

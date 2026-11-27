@@ -1,0 +1,64 @@
+/* ---------- Soil ---------- */
+.soil-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:24px;align-items:start}
+.form-group{border:0;padding:18px 0;border-top:1px solid var(--line)}
+.form-group:first-of-type{border-top:0;padding-top:0}
+.form-group legend{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-weight:600;font-size:16px;margin-bottom:14px;padding:0}
+.form-step{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:13px}
+.ph-input{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.ph-gauge-bar{position:relative;height:12px;border-radius:var(--r-pill);background:linear-gradient(90deg,oklch(0.7 0.15 30),oklch(0.85 0.14 90),oklch(0.75 0.13 145),oklch(0.6 0.1 240),oklch(0.5 0.12 290))}
+.ph-gauge-bar i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%);box-shadow:var(--shadow-sm);transition:left .5s var(--ease-spring)}
+.ph-gauge-labels{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:6px}
+.soil-texture-field{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:end}
+.soil-preview{display:flex;flex-direction:column;gap:6px;animation:fade-zoom .4s var(--ease)}
+.soil-preview-img{aspect-ratio:16/10;border-radius:var(--r-sm)}
+.soil-preview figcaption{font-size:11.5px;color:var(--ink-3)}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line)}
+.form-foot p{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3)}
+.form-foot p svg{width:15px;height:15px}
+.soil-aside{position:sticky;top:calc(var(--header-h) + var(--header-top) + 16px)}
+.soil-guide{display:flex;flex-direction:column;gap:14px}
+.soil-guide h2{font-size:22px}
+.info-steps{display:flex;flex-direction:column;gap:14px}
+.info-steps>div{display:flex;gap:12px}
+.info-steps strong{font-family:var(--fh);font-size:15px}
+.info-steps p{font-size:13.5px;color:var(--ink-2)}
+.info-step-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.info-step-icon svg{width:18px;height:18px}
+.tone-green{background:var(--green-l);color:var(--green)}
+.tone-soil{background:var(--soil-l);color:var(--soil)}
+.tone-water{background:var(--water-l);color:var(--water)}
+.tone-sun{background:var(--sun-l);color:var(--yellow-d)}
+.soil-chat-btn{width:100%}
+.result-loading{display:flex;flex-direction:column;gap:14px}
+.model-result{display:flex;flex-direction:column;gap:16px;padding:clamp(18px,2.4vw,26px);border-radius:var(--r-lg);background:linear-gradient(135deg,var(--green-l),var(--paper) 60%);border:1px solid var(--green-m)}
+.model-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.model-head h2{font-size:clamp(20px,2.2vw,26px)}
+.crop-result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.result-card{display:flex;flex-direction:column;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);overflow:hidden;box-shadow:var(--shadow-xs);transition:transform var(--t) var(--ease),box-shadow var(--t);animation:fade-up .45s var(--ease) both;animation-delay:calc(var(--i) * 45ms)}
+.result-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.result-card:hover .result-img img{transform:scale(1.06)}
+.result-img{aspect-ratio:16/9}
+.result-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.result-body h3{font-size:18px}
+.result-body p{font-size:13.5px;color:var(--ink-2)}
+.result-body .text-action{margin-top:auto;align-self:flex-start}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.result-rank{font-family:var(--fh);font-weight:700;color:var(--ink-3);font-size:14px}
+.result-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:var(--r-pill);font-size:12.5px;font-weight:600}
+.result-pill svg{width:14px;height:14px}
+.result-pill.fit{background:var(--green-l);color:var(--green-d)}
+.result-pill.adjust{background:var(--warn-l);color:oklch(0.45 0.1 60)}
+.result-pill.need{background:var(--bg-2);color:var(--ink-2)}
+.result-card.is-fit{border-top:3px solid var(--green)}
+.result-card.is-adjust{border-top:3px solid var(--warn)}
+.result-card.is-need{border-top:3px solid var(--line-2)}
+.score{display:flex;flex-direction:column;gap:5px}
+.score span{font-size:12.5px;color:var(--ink-3)}
+.score-bar,.ph-range-bar{position:relative;height:8px;border-radius:var(--r-pill);background:var(--bg-2);overflow:visible}
+.score-bar i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,var(--green-m),var(--green));animation:grow-x .9s var(--ease) both;animation-delay:calc(var(--i) * 60ms + 200ms)}
+.is-adjust .score-bar i{background:linear-gradient(90deg,var(--yellow-l),var(--warn))}
+.is-need .score-bar i{background:var(--line-2)}
+.ph-range{display:flex;flex-direction:column;gap:5px}
+.ph-range span{font-size:12.5px;color:var(--ink-3)}
+.ph-range-bar i{position:absolute;top:0;bottom:0;border-radius:inherit;background:var(--green-m)}
+.ph-range-bar b{position:absolute;top:50%;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translate(-50%,-50%)}

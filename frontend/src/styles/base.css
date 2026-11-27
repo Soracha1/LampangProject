@@ -1,0 +1,29 @@
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + var(--header-top) + 16px);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:var(--fs-md);line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body.menu-open{overflow:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.25;font-weight:600;text-wrap:balance;letter-spacing:-.005em}
+p{text-wrap:pretty}
+img,svg{display:block;max-width:100%}
+svg{flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+a{color:var(--green-d)}
+::selection{background:var(--yellow);color:var(--ink)}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r-xs)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.4vw,32px)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.subtle{color:var(--ink-2);font-size:var(--fs-sm)}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:200;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--r-sm);text-decoration:none;transition:top var(--t)}
+.skip-link:focus{top:12px}
+.main{min-height:70vh;padding-top:calc(var(--header-h) + var(--header-top) + 12px)}
+.main--home{padding-top:0}
+
+/* ---------- Typography helpers ---------- */
+.kicker,.panel-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--fh);font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.kicker::before,.panel-kicker::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor;opacity:.6}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:var(--r-pill);background:var(--green-l);color:var(--green-d);font-size:var(--fs-sm);font-weight:500;font-family:var(--fh)}
+.eyebrow i{width:18px;height:18px;border-radius:50%;background:var(--green);position:relative;flex:none}
+.eyebrow i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--yellow)}
+.eyebrow--light{background:oklch(1 0 0 / .14);color:#fff;backdrop-filter:blur(8px);border:1px solid oklch(1 0 0 / .22)}

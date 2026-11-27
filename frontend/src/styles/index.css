@@ -1,0 +1,25 @@
+/* รวมสไตล์ทั้งเว็บ — ลำดับไฟล์สำคัญ (ไฟล์หลังทับไฟล์ก่อน) ห้ามสลับลำดับ */
+@import '../styles/tokens.css';
+@import '../styles/base.css';
+@import '../styles/components.css';
+@import '../components/layout/header.css';
+@import '../pages/home/hero.css';
+@import '../features/map/map.css';
+@import '../pages/home/home-services.css';
+@import '../features/chat/chat.css';
+@import '../components/layout/footer.css';
+@import '../styles/responsive.css';
+@import '../styles/components-extra.css';
+@import '../components/layout/page-intro.css';
+@import '../pages/crops/crops.css';
+@import '../pages/soil/soil.css';
+@import '../pages/dashboard/dashboard.css';
+@import '../pages/auth/auth.css';
+@import '../pages/community/community.css';
+@import '../pages/admin/admin.css';
+@import '../pages/limitations/limitations.css';
+@import '../styles/pages-responsive.css';
+@import '../pages/community/community-extra.css';
+@import '../pages/profile/profile.css';
+@import '../features/chat/chat-quick.css';
+@import '../features/notifications/notifications.css';

@@ -1,0 +1,20 @@
+/* ---------- Admin ---------- */
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-stat{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-xs)}
+.admin-stat span{font-size:14px;color:var(--ink-2)}
+.admin-stat strong{font-family:var(--fh);font-size:30px}
+.admin-stat--pending strong{color:var(--warn)}
+.admin-stat--approved strong{color:var(--green)}
+.admin-stat--rejected strong{color:var(--danger)}
+.admin-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-report-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:16px}
+.admin-report{display:flex;flex-direction:column;gap:12px;animation:fade-up .45s var(--ease) both;animation-delay:calc(var(--i) * 50ms);border-left:4px solid var(--line-2)}
+.admin-report.is-pending{border-left-color:var(--warn)}
+.admin-report.is-approved{border-left-color:var(--green)}
+.admin-report.is-rejected{border-left-color:var(--danger)}
+.admin-report-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.admin-crop{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-2)}
+.admin-crop svg{width:15px;height:15px;color:var(--green)}
+.admin-fields{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:var(--r-sm);background:var(--bg)}
+.admin-fields textarea{min-height:70px}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px}

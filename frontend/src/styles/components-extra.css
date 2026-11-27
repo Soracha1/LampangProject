@@ -1,0 +1,61 @@
+/* fixes */
+.eyebrow{align-self:flex-start;width:fit-content;max-width:100%}
+.hero-bg.photo--empty svg,.page-intro-bg.photo--empty svg,.auth-photo.photo--empty svg,.crop-feature-img.photo--empty svg{display:none}
+.comp textarea:focus-visible{box-shadow:none}
+
+/* ---------- Logo (ภาพโลโก้) ---------- */
+.logo-img{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 6px oklch(0.3 0.06 150 / .18));transition:transform var(--t) var(--ease-spring)}
+.logo:hover .logo-img{transform:rotate(-6deg) scale(1.06)}
+.hdr-bar{padding-left:10px}
+.logo-img--footer{width:72px;height:72px;filter:drop-shadow(0 4px 14px oklch(0 0 0 / .3))}
+@media (max-width:640px){.logo-img{width:42px;height:42px}}
+
+/* ---------- Confirm dialog ---------- */
+.confirm-backdrop{position:fixed;inset:0;z-index:160;display:grid;place-items:center;padding:20px;background:oklch(0.18 0.03 150 / .45);backdrop-filter:blur(4px);animation:fade-in-bg .2s var(--ease)}
+@keyframes fade-in-bg{from{opacity:0}}
+.confirm-box{width:min(400px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:28px 24px 22px;border-radius:var(--r-lg);background:var(--paper);box-shadow:0 30px 80px -20px oklch(0.2 0.05 150 / .5);animation:pop-in .32s var(--ease-spring)}
+@keyframes pop-in{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.confirm-icon{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:6px;background:var(--green-l);color:var(--green)}
+.confirm-icon svg{width:26px;height:26px}
+.confirm-icon--danger{background:var(--danger-l);color:var(--danger)}
+.confirm-box h2{font-size:21px}
+.confirm-box p{font-size:14.5px;color:var(--ink-2)}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:14px}
+.btn-danger-solid{background:var(--danger);color:#fff;box-shadow:0 6px 18px -8px oklch(0.55 0.17 28 / .7)}
+.btn-danger-solid:hover:not(:disabled){background:oklch(0.48 0.17 28)}
+
+/* ---------- Avatar ---------- */
+.avatar{display:inline-grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;background:var(--green-l);color:var(--green);line-height:1}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar--default{background:linear-gradient(135deg,var(--green-l),oklch(0.9 0.06 145));color:var(--green-d)}
+
+/* ---------- Account dropdown ---------- */
+.account-menu{position:relative}
+.account-trigger{padding:4px 10px 4px 4px}
+.account-caret{width:15px!important;height:15px!important;transition:transform var(--t) var(--ease)}
+.account-menu.is-open .account-caret{transform:rotate(180deg)}
+.account-dropdown{position:absolute;right:0;top:calc(100% + 12px);width:260px;padding:8px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:2px;
+  opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top right;pointer-events:none;visibility:hidden;transition:opacity var(--t) var(--ease),transform var(--t) var(--ease),visibility 0s linear var(--t);z-index:5}
+.account-menu.is-open .account-dropdown{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
+.account-dropdown-head{display:flex;align-items:center;gap:10px;padding:8px 8px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.account-dropdown-head div{min-width:0}
+.account-dropdown-head strong{display:block;font-family:var(--fh);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-dropdown-head small{display:block;font-size:12.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-dropdown button{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:12px;font-size:14.5px;color:var(--ink);text-align:left;transition:background var(--t),color var(--t)}
+.account-dropdown button svg{width:17px;height:17px;color:var(--ink-3)}
+.account-dropdown button:hover,.account-dropdown button:focus-visible{background:var(--green-l);color:var(--green-dd)}
+.account-dropdown button:hover svg{color:var(--green)}
+.account-dropdown button.danger{color:var(--danger)}
+.account-dropdown button.danger svg{color:var(--danger)}
+.account-dropdown button.danger:hover{background:var(--danger-l);color:var(--danger)}
+.mobile-account{gap:12px!important}
+.mobile-account span{display:flex;flex-direction:column;line-height:1.35}
+.mobile-account small{font-size:12.5px;color:var(--green)}
+
+/* ---------- Field messages ---------- */
+.field input.is-invalid{border-color:var(--danger);box-shadow:0 0 0 4px oklch(0.55 0.17 28 / .1)}
+.field-msg{display:flex;align-items:center;gap:6px;font-size:12.5px;animation:fade-up .2s var(--ease)}
+.field-msg svg{width:14px;height:14px;flex:none}
+.field-msg--error{color:var(--danger)}
+.inline-icon{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+.field input:disabled{background:var(--bg-2);color:var(--ink-2);cursor:not-allowed}

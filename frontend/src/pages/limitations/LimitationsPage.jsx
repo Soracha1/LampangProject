@@ -1,0 +1,25 @@
+import { useState } from 'react';
+import { BookOpen, ChartColumn, ChevronDown, Database, FlaskConical, ListChecks, Map as MapIcon, ShieldAlert, TriangleAlert, Users } from 'lucide-react';
+import PageIntro from '@/components/layout/PageIntro';
+import { IMAGES } from '@/data/images';
+const sections=[
+ {n:'01',title:'แผนที่อำเภอและตำบล',text:'แผนที่อำเภอ 13 อำเภอในหน้าแรกเป็นภาพเวกเตอร์จากโปรเจกต์เดิม ส่วนเส้นแบ่งตำบลที่แสดงเมื่อเลือกอำเภอมาจาก GeoThai/boundaries (OCHA COD-AB/กรมแผนที่ทหาร) อ้างอิงเส้นปี 2022 จึงอาจไม่ตรงกับการปรับเขตล่าสุด ไม่ใช่เส้นชุมชน/หมู่บ้าน และต้องโหลดไฟล์ TopoJSON จากไฟล์ในเครื่องหรืออินเทอร์เน็ตก่อน',tags:['ตำบล ≠ หมู่บ้าน/ชุมชน','ตรวจสอบการปรับเขตล่าสุด']},
+ {n:'02',title:'ที่มาและความละเอียดของข้อมูลดิน',text:'ข้อมูลตัวอย่างเดิมเป็นระดับอำเภอ ไม่ใช่ผลตรวจดินรายแปลง การนำเข้าระดับตำบลหรือชุมชนมีความละเอียดตามแหล่งข้อมูลแต่ละแห่ง ต้องตรวจวันที่ วิธีสำรวจ หน่วย และความครอบคลุม',tags:['ข้อมูลอำเภอ ≠ ผลตรวจรายแปลง','ตรวจสอบแหล่งที่มา']},
+ {n:'03',title:'การเปรียบเทียบสภาพดิน',text:'Dashboard ใช้ค่า pH ตัวเลขเดี่ยวคำนวณค่าเฉลี่ยรายระเบียนเท่านั้น ค่าแบบช่วงหรือค่าที่หายไปไม่รวมในการเฉลี่ย และสัดส่วนระบายน้ำดีเป็นสัดส่วนจำนวนระเบียน ไม่ใช่ร้อยละพื้นที่เกษตร',tags:['ระวังจำนวนตัวอย่างไม่เท่ากัน','ห้ามตีความเป็นแผนที่ความแม่นยำสูง']},
+ {n:'04',title:'การเปรียบเทียบการเพาะปลูก',text:'ผลผลิต พื้นที่ และผลผลิตต่อไร่ต้องอ้างอิงปีและหน่วยเดียวกัน ระเบียนสรุปกับระเบียนย่อยอาจทับซ้อน ทำให้การรวมผลผลิตหรือพื้นที่สูงกว่าจริง',tags:['ปีและหน่วยต้องตรงกัน','ตรวจข้อมูลซ้ำ']},
+ {n:'05',title:'คู่มือพืชและ AI',text:'คู่มือพืชเป็นข้อมูลทั่วไป ไม่สามารถรับรองความเหมาะสมของพืชรายแปลงหรือผลผลิตได้ ระบบคัดกรองคุณสมบัติดินไม่ใช่โมเดล Machine Learning ที่มีผลการทดสอบ Accuracy ยืนยัน และ API แชตอาจยังเป็นระบบตัวอย่าง',tags:['ต้องตรวจดินจริง','ยังไม่มีผลประเมินความแม่นยำโมเดล']},
+ {n:'06',title:'ระบบสมาชิกและรายงานชุมชน',text:'การสมัครสมาชิกและตรวจสอบรายงานใช้ Backend ที่จัดเก็บในไฟล์ JSON สำหรับต้นแบบ รายงานที่ผู้ใช้ส่งจะรอแอดมินอนุมัติก่อนเผยแพร่ แต่การอนุมัติไม่ได้พิสูจน์ความถูกต้องเชิงวิทยาศาสตร์ ก่อนขึ้นใช้งานสาธารณะควรใช้ฐานข้อมูลจริง, HTTPS, ระบบสำรองข้อมูล และระบบป้องกันสแปม/การโจมตีที่เหมาะสม',tags:['อนุมัติ ≠ ตรวจสอบภาคสนาม','ระบบไฟล์เหมาะกับต้นแบบ']},
+];
+const ICONS={'01':MapIcon,'02':FlaskConical,'03':ChartColumn,'04':Database,'05':BookOpen,'06':Users};
+const GROUPS=[['ข้อมูลพื้นที่และดิน',['01','02']],['การวิเคราะห์และเปรียบเทียบ',['03','04','05']],['ระบบสมาชิกและชุมชน',['06']]];
+export default function LimitationsPage({tambons,stats,status}){
+ const [open,setOpen]=useState(()=>new Set(sections.map(s=>s.n)));
+ const toggle=n=>setOpen(v=>{const next=new Set(v);next.has(n)?next.delete(n):next.add(n);return next;});
+ return <><PageIntro title="ข้อจำกัดของข้อมูลและโมเดล" image={IMAGES.valley} description="อธิบายตรงตามความสามารถปัจจุบันของระบบแผนที่ซูมตำบล, Dashboard และการกลั่นกรองรายงานจากชุมชน"/><section className="wrap page-content">
+ <div className="limitation-summary" data-reveal><div className="summary-panel"><span><MapIcon aria-hidden="true"/>ข้อมูลตำบลที่โหลด</span><strong>{tambons.length.toLocaleString('th-TH')}</strong><small>{status.tambons}</small></div><div className="summary-panel"><span><Database aria-hidden="true"/>ข้อมูลเพาะปลูกที่โหลด</span><strong>{stats.length.toLocaleString('th-TH')}</strong><small>{status.stats}</small></div><div className="summary-panel summary-warning"><span><TriangleAlert aria-hidden="true"/>การทดสอบความแม่นยำโมเดล</span><strong>ยังไม่มีผลยืนยัน</strong><small>ต้องวัดผลกับข้อมูลจริง</small></div></div>
+ {GROUPS.map(([title,ids])=><div className="limit-group" key={title} data-reveal><h2 className="limit-group-title"><ShieldAlert aria-hidden="true"/>{title}</h2><div className="limitation-grid">{sections.filter(s=>ids.includes(s.n)).map(s=>{const Icon=ICONS[s.n];const isOpen=open.has(s.n);return <article className={`limitation-card ${isOpen?'is-open':''}`} key={s.n}>
+  <button type="button" className="limit-head" aria-expanded={isOpen} aria-controls={`limit-${s.n}`} onClick={()=>toggle(s.n)}><span className="limit-icon" aria-hidden="true"><Icon/></span><span className="limit-index">{s.n}</span><h3>{s.title}</h3><ChevronDown className="limit-chevron" aria-hidden="true"/></button>
+  <div className="limit-body" id={`limit-${s.n}`}><div><p>{s.text}</p><div className="chips">{s.tags.map(t=><span key={t} className="chip chip-muted">{t}</span>)}</div></div></div>
+ </article>;})}</div></div>)}
+ <div className="panel method-panel" data-reveal><div><span className="panel-kicker">ก่อนนำไปใช้งานจริง</span><h2>สิ่งที่ควรทำต่อ</h2><p>เชื่อมข้อมูลจริงของคุณกับ Backend โดยกำหนดแหล่งข้อมูล หน่วย ปี ระดับพื้นที่ และสถานะการตรวจสอบให้ชัดเจน</p></div><ol>{['เก็บไฟล์ TopoJSON ไว้ในโปรเจกต์และตรวจสอบขอบเขตกับข้อมูลเขตการปกครองล่าสุด','ตรวจสอบความครบถ้วนของคุณสมบัติดินจากผลสำรวจ','กำหนดวิธีรวมผลผลิตและการเก็บข้อมูลไม่ให้ซ้ำซ้อน','ทดสอบระบบแนะนำและโมเดลกับข้อมูลที่แยกออกจากข้อมูลฝึก','ย้ายระบบสมาชิกจากไฟล์ต้นแบบไปยังฐานข้อมูลพร้อมสิทธิ์และการสำรอง'].map((x,i)=><li key={x}><span><ListChecks aria-hidden="true"/></span><p><b>{String(i+1).padStart(2,'0')}</b>{x}</p></li>)}</ol></div></section></>;
+}

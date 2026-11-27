@@ -1,0 +1,13 @@
+/* =====================================================================
+   Footer
+   ===================================================================== */
+.site-footer{background:var(--green-dd);color:oklch(1 0 0 / .78);padding:48px 0 96px;margin-top:0}
+.foot{display:grid;grid-template-columns:1.2fr 2fr;gap:20px 40px;align-items:start}
+.foot-brand{display:flex;flex-direction:column;gap:10px}
+.foot-brand .logo{color:#fff}
+.foot-brand .logo small{color:oklch(1 0 0 / .6)}
+.foot-brand p{font-size:14px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:flex-end}
+.foot-nav a{color:#fff;text-decoration:none;font-size:14px;opacity:.85;transition:opacity var(--t)}
+.foot-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.foot-note{grid-column:1/-1;padding-top:18px;border-top:1px solid oklch(1 0 0 / .14);font-size:13px;color:oklch(1 0 0 / .62)}

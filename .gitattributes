@@ -1,0 +1,7 @@
+# ให้ git เก็บไฟล์ข้อความเป็น LF เสมอ (กันปัญหาไฟล์ "ถูกแก้" ทั้งไฟล์เพราะ Windows/Mac ขึ้นบรรทัดต่างกัน)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.webp binary
+*.joblib binary
