@@ -47,8 +47,9 @@ export default function DistrictInfo({ districts, selected, onSelect, onAsk, tam
           <span className={`zone-pill zone-pill--${t ? 'area' : d.zone || 'none'}`}>{t ? 'ข้อมูลพื้นที่' : ZONE_LABEL[d.zone] || 'ไม่ระบุเขต'}</span>
         </div>
         {t ? <>
-          {boundaryOnly && <div className="alert alert--warn" role="note">แผนที่ยืนยันได้เฉพาะ <strong>ชื่อและขอบเขตตำบล</strong> ยังไม่มีค่าดิน น้ำ หรือพืชที่เหมาะสมของพื้นที่นี้ กรุณานำเข้า Data ของคุณก่อนใช้วิเคราะห์</div>}
+          {boundaryOnly && <div className="alert alert--warn" role="note">ตำบลนี้เป็นพื้นที่เมือง ไม่มีข้อมูลดินเกษตรในชุดข้อมูล จึงยังแสดงค่าดิน น้ำ และพืชที่เหมาะสมไม่ได้ (มีเฉพาะชื่อและขอบเขตตำบล)</div>}
           <p className="terrain">{t.village ? `ชุมชน/หมู่บ้าน ${t.village} · ` : ''}อำเภอ{t.district} จังหวัด{t.province}</p>
+          {!boundaryOnly && <>
           <div className="facts">
             <Fact wide label="สภาพดินจากข้อมูลนำเข้า" value={t.soilType} icon={Layers} tone="soil" />
             <Fact label="ค่า pH ดิน" value={t.ph} icon={FlaskConical} tone="green" />
@@ -58,8 +59,9 @@ export default function DistrictInfo({ districts, selected, onSelect, onAsk, tam
           <div className="lbl">พืชในข้อมูลพื้นที่ · กดดูวิธีปลูก</div>
           <Crops items={t.crops} onCrop={onCrop} />
           <div className="lbl">หมายเหตุในข้อมูล</div>
-          <div className="tip-box">{boundaryOnly ? 'ยังไม่ได้เชื่อมข้อมูลการเกษตรระดับตำบล' : show(t.notes)}</div>
+          <div className="tip-box">{show(t.notes)}</div>
           <p className="dataset-meta">แหล่งข้อมูล: {show(t.source)} · อัปเดต {show(t.updatedAt)}</p>
+          </>}
           <button type="button" className="link-btn" onClick={() => onChooseTambon(null)}><ArrowLeft aria-hidden="true" />กลับข้อมูลอำเภอ</button>
         </> : <>
           <p className="terrain"><Mountain aria-hidden="true" />{show(d.terrain)} · พื้นที่ {Number(d.area || 0).toLocaleString('th-TH')} ตร.กม. <span className="badge badge--soft">สรุปจาก Dataset จริง</span></p>

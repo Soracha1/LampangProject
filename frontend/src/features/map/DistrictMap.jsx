@@ -70,7 +70,7 @@ export default function DistrictMap({
     setTip({
       ...tipPos(e), title: `ต.${f.name}`, sub: `อ.${selectedDistrict?.th || ''}`,
       rows: row ? [['ดิน', row.soilType], ['pH', row.ph], ['พืช', (row.crops || []).slice(0, 3).join(' · ')]].filter(([, v]) => v) : [],
-      hint: row ? 'คลิกเพื่อดูรายละเอียด' : 'ยังไม่มีข้อมูลดินของตำบลนี้',
+      hint: row ? 'คลิกเพื่อดูรายละเอียด' : 'ตำบลนี้เป็นพื้นที่เมือง ไม่มีข้อมูลดินเกษตร',
     });
   };
 

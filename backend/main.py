@@ -21,6 +21,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.community.bootstrap import bootstrap_admin
+from app.community.seed_demo import seed_demo_reports
 from app.community.errors import ApiError
 from app.routers import admin, areas, auth, chat, community, dashboard, model, notifications, profile, system
 
@@ -36,6 +37,7 @@ app.add_middleware(
 for module in (auth, profile, community, admin, notifications):
     app.include_router(module.router)
 bootstrap_admin()
+seed_demo_reports()
 
 # โมเดล / ข้อมูลพื้นที่ / Dashboard / แชต
 for module in (system, dashboard, areas, model, chat):

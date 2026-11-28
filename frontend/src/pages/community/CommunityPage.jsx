@@ -179,6 +179,7 @@ export default function CommunityPage({ tambons, user, onNavigate }) {
               </article>)
               : <div className="panel"><EmptyState icon={MessageSquare} title="ยังไม่มีรายงานที่ได้รับอนุมัติ" description="รายงานที่สมาชิกส่งจะยังไม่ปรากฏที่นี่จนกว่าผู้ดูแลตรวจสอบ" /></div>}
           </div>
+          {posts.some(p => String(p.id).startsWith('demo-')) && <p className="demo-note">* รายงานบางส่วนเป็นข้อมูลสาธิตที่เขียนขึ้นเพื่ออธิบายระบบ ไม่ใช่รายงานจากผู้ใช้จริง</p>}
         </div>
       </div>
     </section>
